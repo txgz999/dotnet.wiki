@@ -53,11 +53,13 @@ sn -T <assemblyName>
 Often one assembly exists twice on the file system. One in GAC, the other in an "installation" folder. For example, System.Web.dll is in both
 * GAC: C:\WINDOWS\assembly\GAC_32\System.Web\2.0.0.0__b03f5f7f11d50a3a
 * Installation: C:\WINDOWS\Microsoft.NET\Framework\v4.0.30319
+
 Why do we need two files? That is because we need the file in GAC at runtime. At runtime, the executable can find a referenced assembly from either a local path (say in the same folder as the executable) or in GAC. If you put an assembly in GAC, then it can be used by many executables together. But we need another file for compilation of the executable, where we need to get the meta information (e.g. all the method signature) of the referenced assembly.
 
 Does these two files need to be the same? Sometimes these two files are the same. For example, the System.Web.dll mentioned above seems are the same since both are about 5MB. But they do not have to be the same. Strictly speaking, the one used for compilation purpose needs to contain meta data only. Foe example, System.ServiceModel.Web.dll exists in both
 * C:\WINDOWS\assembly\GAC_MSIL\System.ServiceModel.Web\3.5.0.0__31bf3856ad364e35
 * C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0
+
 The first one is about 400KB, where the second is only about 100KB and does not contain MSIL code (see (http://www.red-gate.com/messageboard/viewtopic.php?t=10935).)
 
 .NET Reflector allows you to open assemblies in GAC by selecting from menubar File-> Open Cache.
