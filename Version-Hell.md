@@ -60,6 +60,6 @@ Does these two files need to be the same? Sometimes these two files are the same
 * C:\WINDOWS\assembly\GAC_MSIL\System.ServiceModel.Web\3.5.0.0__31bf3856ad364e35
 * C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.0
 
-The first one is about 400KB, where the second is only about 100KB and does not contain MSIL code (see (http://www.red-gate.com/messageboard/viewtopic.php?t=10935).)
+The first one is about 400KB, where the second is only about 100KB and does not contain MSIL code (see http://www.red-gate.com/messageboard/viewtopic.php?t=10935.)
 
 .NET Reflector allows you to open assemblies in GAC by selecting from menubar File-> Open Cache.
