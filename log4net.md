@@ -24,7 +24,9 @@ install-package log4net -version 2.0.8
   </log4net>
 ```
 * call configure in Application_Start in global.asax.cs for web applications and in Main for console/windows applications:
-``` log4net.Config.XmlConfigurator.Configure(); ```
+``` 
+log4net.Config.XmlConfigurator.Configure(); 
+```
 Notice the first step is needed in every project that calls log4net. The second and third steps is only needed for application projects (web application or console/windows application), they are not needed for class library projects.
 
 Now we can use log4net in a class like the following:
