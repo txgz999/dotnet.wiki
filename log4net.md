@@ -3,6 +3,7 @@ log4net requires some setup
 * Debendra Dash, [How To Use Log4Net In MVC to Track Error](https://www.c-sharpcorner.com/UploadFile/33b051/how-to-use-log4net-in-mvc-to-track-error/)
 * [Apache log4net™ Manual - Configuration](https://logging.apache.org/log4net/release/manual/configuration.html)
 
+Steps
 * install log4net package, e.g.
 ```
 install-package log4net -version 2.0.8
