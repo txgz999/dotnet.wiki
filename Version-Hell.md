@@ -6,6 +6,7 @@ See (https://docs.microsoft.com/en-us/dotnet/framework/migration-guide/version-c
 
 But the other direction, a web application project targeting .NET framework 2.0 references a class library targeting .NET 4, is not possible. Got compilation error:
 > The primary reference "D:\Notes\VersionTest200121\ClassLibrary1\bin\Debug\ClassLibrary1.dll" could not be resolved because it was built against the ".NETFramework,Version=v4.0" framework. This is a higher version than the currently targeted framework ".NETFramework,Version=v2.0". 
+
 If we manually copy the class library dll to the bin folder of the web application, we would still get a runtime error:
 > Could not load file or assembly 'ClassLibrary1' or one of its dependencies. This assembly is built by a runtime newer than the currently loaded runtime and cannot be loaded.  
 
