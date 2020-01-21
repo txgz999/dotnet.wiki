@@ -2,7 +2,7 @@
 Can a web application project targeting .NET framework 4 reference a class library targeting .NET 2.0? Yes, but when the web application runs, that class library code is running on .NET framework 4.
 > An app can control the version of the . NET Framework on which it runs, but a component can't. Components and class libraries are loaded in the context of a particular app, and that's why they automatically run on the version of the . NET Framework that the app runs on.
 
-See (https://docs.microsoft.com/en-us/dotnet/framework/migration-guide/version-compatibility). I guess the reason behind this phenomena is .NET framework is backward compatible.
+See https://docs.microsoft.com/en-us/dotnet/framework/migration-guide/version-compatibility. I guess the reason behind this phenomena is .NET framework is backward compatible.
 
 But the other direction, a web application project targeting .NET framework 2.0 references a class library targeting .NET 4, is not possible. Got compilation error:
 > The primary reference "D:\Notes\VersionTest200121\ClassLibrary1\bin\Debug\ClassLibrary1.dll" could not be resolved because it was built against the ".NETFramework,Version=v4.0" framework. This is a higher version than the currently targeted framework ".NETFramework,Version=v2.0". 
