@@ -27,7 +27,7 @@ install-package log4net -version 2.0.8
 ``` 
 log4net.Config.XmlConfigurator.Configure(); 
 ```
-Notice the first step is needed in every project that calls log4net. The second and third steps are necessary only for application projects (web application or console/windows application), they are not needed for class library projects.
+Notice the first step is needed for every project that uses log4net. The second and third steps are necessary only for application projects (web application or console/windows application), they are not needed for class library projects.
 
 Now we can use log4net in a class like the following:
 ```C#
