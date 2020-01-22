@@ -4,7 +4,7 @@ Can a web application project targeting .NET framework 4 reference a class libra
 
 See https://docs.microsoft.com/en-us/dotnet/framework/migration-guide/version-compatibility. I guess the reason behind this phenomena is .NET framework is backward compatible.
 
-But the other direction, a web application project targeting .NET framework 2.0 references a class library targeting .NET 4, is not possible. Got compilation error:
+But the opposite direction, a web application project targeting .NET framework 2.0 references a class library targeting .NET 4, is not possible. Got compilation error:
 > The primary reference "D:\Notes\VersionTest200121\ClassLibrary1\bin\Debug\ClassLibrary1.dll" could not be resolved because it was built against the ".NETFramework,Version=v4.0" framework. This is a higher version than the currently targeted framework ".NETFramework,Version=v2.0". 
 
 If we manually copy the class library dll to the bin folder of the web application, we would still get a runtime error:
@@ -13,7 +13,7 @@ If we manually copy the class library dll to the bin folder of the web applicati
 ### BindingRedirect
 Say we have a web application project that references a class library project, and these two projects reference different versions of log4net. Do we need both versions at runtime, or can we use both versions?
 
-That depends on if we use the log4net from GAC, or from local application folder. If latter, then only one version of log4net would be in the bin folder (since both have the same name), and it seems to me that the one referenced by the application project is copied. Therefore only one can be used (unless we put them in separate sub-folders, and choose the proper one in AssemblyResolve). The build would succeeded, with the following message in the Output window:
+That depends on if we can find exact matched versions of log4net in GAC or in the local bin folder (remember if GAC and local contains the same version, the one in GAC takes precedence.) If both are found in GAC, or one found in GAC and the other found in local, both would be used. In all other situations, only one version would be used, and that version can be different to either of the versions referenced. and we need to configure to make that happens. When we publish a web application, only one version of log4net would be copied to the bin folder (since both have the same name), and it seems to me that the one referenced by the application project is copied. Therefore only one can be used (unless we put them in separate sub-folders, and choose the proper one in AssemblyResolve). The build would succeed with the following message in the Output window:
 > C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\MSBuild\15.0\Bin\Microsoft.Common.CurrentVersion.targets(2110,5): warning MSB3277: Found conflicts between different versions of "log4net" that could not be resolved.  These reference conflicts are listed in the build log when log verbosity is set to detailed. 
 
 At runtime, we get error like the following
@@ -32,7 +32,7 @@ We can force the web application code and the class library code to use the sing
     </assemblyBinding>
   </runtime>
 ```
-That single version of log4net does not even need to be one of the versions used in the references for these two projects.
+That single version of log4net, specified in the ‘newVersion‘ attribute can be in GAC or in the local folder.
 
 bindingRedirect works only for dlls with the same PublicKeyToken. .log4net 1.2.11 and 2.0.8 have the same PublicKeyToken, but 1.2.9 and below have a different PublicKeyToken. 1.2.10 has two versions, one use the new PublicKeyToken value and the other uses the old value.
 
