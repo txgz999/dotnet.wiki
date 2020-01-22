@@ -13,7 +13,7 @@ If we manually copy the class library dll to the bin folder of the web applicati
 ### BindingRedirect
 Say we have a web application project that references a class library project, and these two projects reference different versions of log4net. Do we need both versions at runtime, or can we use both versions?
 
-That depends if we use the log4net from GAC, or from local application folder. If latter, then only one version of log4net would be in the bin folder (since both have the same name), and it seems to me that the one referenced by the application project is copied. Therefore only one can be used (unless we put them in separate sub-folders, and choose the proper one in AssemblyResolve). The build would succeeded, with the following message in the Output window:
+That depends on if we use the log4net from GAC, or from local application folder. If latter, then only one version of log4net would be in the bin folder (since both have the same name), and it seems to me that the one referenced by the application project is copied. Therefore only one can be used (unless we put them in separate sub-folders, and choose the proper one in AssemblyResolve). The build would succeeded, with the following message in the Output window:
 > C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\MSBuild\15.0\Bin\Microsoft.Common.CurrentVersion.targets(2110,5): warning MSB3277: Found conflicts between different versions of "log4net" that could not be resolved.  These reference conflicts are listed in the build log when log verbosity is set to detailed. 
 
 At runtime, we get error like the following
