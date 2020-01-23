@@ -34,7 +34,7 @@ We can force the web application code and the class library code to use the sing
 ```
 That single version of log4net, specified in the ‘newVersion‘ attribute can be in GAC or in the local folder.
 
-bindingRedirect works only for dlls with the same PublicKeyToken. .log4net 1.2.11 and 2.0.8 have the same PublicKeyToken, but 1.2.9 and below have a different PublicKeyToken. 1.2.10 has two versions, one use the new PublicKeyToken value and the other uses the old value.
+bindingRedirect works only for assemblies with the same name and PublicKeyToken. .log4net 1.2.11 and 2.0.8 have the same PublicKeyToken, but 1.2.9 and below have a different PublicKeyToken. 1.2.10 has two versions, one use the new PublicKeyToken value and the other uses the old value.
 
 Find the PublicKeyToken for an assembly:
 ```
